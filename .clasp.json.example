@@ -1,0 +1,23 @@
+{
+  "scriptId": "PUT_A_PROJECT_ID_HERE",
+  "rootDir": ".",
+  "filePushOrder": [
+    "00_Config.gs",
+    "01_Util.gs",
+    "02_Schema.gs",
+    "03_Compliance.gs",
+    "04_Suppression.gs",
+    "05_Content.gs",
+    "06_Sender.gs",
+    "07_Sequence.gs",
+    "08_Newsletter.gs",
+    "09_Engagement.gs",
+    "10_Consent.gs",
+    "11_UI.gs",
+    "12_Dashboard.gs",
+    "13_Jobs.gs",
+    "14_Seed.gs",
+    "15_Tests.gs",
+    "16_Account.gs"
+  ]
+}

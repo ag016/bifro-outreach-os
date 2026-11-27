@@ -1,0 +1,15 @@
+# Local Apps Script binding
+.clasp.json
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+.secrets/
+*.log
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+coverage/

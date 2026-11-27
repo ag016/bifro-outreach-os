@@ -1,0 +1,14 @@
+{
+  "name": "bifro-outreach-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Google Apps Script sending engine for client-owned Workspace mailboxes: sequences, newsletters, CASL compliance, deliverability guardrails.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tests/run.js",
+    "test:watch": "node --watch tests/run.js"
+  }
+}
