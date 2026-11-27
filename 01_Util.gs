@@ -235,15 +235,19 @@ function parseDate_(v) {
   }
   const s = String(v).trim();
   if (!s) return null;
-  const direct = new Date(s.replace(' ', 'T'));
-  if (!isNaN(direct.getTime())) return direct;
+  // Timestamps are written by iso_() in the workbook timezone. Parse them in
+  // that timezone first: new Date('2026-01-01T09:00:00') would use the
+  // runtime's zone, which is not necessarily the workbook's (and differs
+  // between a developer's laptop and an Apps Script runtime).
+  const normalized = s.replace('T', ' ');
   const formats = ['yyyy-MM-dd HH:mm:ss', 'yyyy-MM-dd HH:mm', 'yyyy-MM-dd', 'MM/dd/yyyy HH:mm', 'MM/dd/yyyy'];
   for (let i = 0; i < formats.length; i++) {
     try {
-      const d = Utilities.parseDate(s, tz_(), formats[i]);
+      const d = Utilities.parseDate(normalized, tz_(), formats[i]);
       if (d && !isNaN(d.getTime())) return d;
     } catch (e) { /* try next */ }
   }
+  // Last resort: an explicit offset (Z or ±hh:mm) parses correctly anywhere.
   const loose = new Date(s);
   return isNaN(loose.getTime()) ? null : loose;
 }
